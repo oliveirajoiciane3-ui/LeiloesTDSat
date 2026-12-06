@@ -17,7 +17,12 @@ public class ProdutosDAO {
 
         try {
             conn = new conectaDAO().connectDB();
-            prep = conn.prepareStatement(sql);
+
+if (conn == null) {
+    return false;
+}
+
+prep = conn.prepareStatement(sql);
 
             prep.setString(1, produto.getNome());
             prep.setInt(2, produto.getValor());
