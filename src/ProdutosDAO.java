@@ -109,5 +109,41 @@ public boolean venderProduto(int id) {
     }
 }
 
+public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+
+    ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+
+    String sql = "SELECT * FROM produtos WHERE status = 'Vendido'";
+
+    try (Connection conexao = new conectaDAO().connectDB()) {
+
+        if (conexao == null) {
+            return vendidos;
+        }
+
+        try (PreparedStatement stmt = conexao.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+
+                ProdutosDTO produto = new ProdutosDTO();
+
+                produto.setId(rs.getInt("id"));
+                produto.setNome(rs.getString("nome"));
+                produto.setValor(rs.getInt("valor"));
+                produto.setStatus(rs.getString("status"));
+
+                vendidos.add(produto);
+            }
+        }
+
+    } catch (SQLException erro) {
+        System.out.println("Erro ao listar produtos vendidos: "
+                           + erro.getMessage());
+    }
+
+    return vendidos;
+}
+
     }
 
