@@ -82,6 +82,32 @@ prep = conn.prepareStatement(sql);
         }
 
         return listagem;
+        }
+        
+public boolean venderProduto(int id) {
+
+    String sql = "UPDATE produtos SET status = 'Vendido' "
+               + "WHERE id = ? AND status = 'A Venda'";
+
+    try (Connection conexao = new conectaDAO().connectDB()) {
+
+        if (conexao == null) {
+            return false;
+        }
+
+        try (PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+
+            return stmt.executeUpdate() > 0;
+        }
+
+    } catch (SQLException erro) {
+        System.out.println("Erro ao vender produto: " 
+                           + erro.getMessage());
+        return false;
     }
 }
+
+    }
 
