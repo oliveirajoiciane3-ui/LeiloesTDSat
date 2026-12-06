@@ -207,7 +207,10 @@ public class listagemVIEW extends javax.swing.JFrame {
             
             DefaultTableModel model = (DefaultTableModel) listaProdutos.getModel();
             model.setNumRows(0);
-            
+            listaProdutos.getColumnModel().getColumn(0).setPreferredWidth(40);
+listaProdutos.getColumnModel().getColumn(1).setPreferredWidth(220);
+listaProdutos.getColumnModel().getColumn(2).setPreferredWidth(80);
+listaProdutos.getColumnModel().getColumn(3).setPreferredWidth(100);
             ArrayList<ProdutosDTO> listagem = produtosdao.listarProdutos();
             
             for(int i = 0; i < listagem.size(); i++){
